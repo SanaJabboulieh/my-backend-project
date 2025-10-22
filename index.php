@@ -19,7 +19,10 @@ include 'dbcon.php'; ?>
         <h2>CRUD Application with PHP and MySQL</h2>
     </header>
 
+
+
     <div class="container mt-4 ">
+
         <?php
         if (isset($_GET['error'])) {
 
@@ -34,6 +37,24 @@ include 'dbcon.php'; ?>
             </button>
             </div>";
         }
+        if (isset($_GET['success'])) {
+            echo "<div class='d-flex justify-content-between alert alert-success' role='alert'><strong>" . htmlspecialchars($_GET['success']) . "</strong>
+            <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'>
+            </button>
+            </div>";
+        }
+        // if (!isset($_SESSION['user_name'])) {
+        //     header("Location: login.php?error=Please login first");
+        //     exit();
+        // }
+        // if (time() - $_SESSION['last-activity'] > $_SESSION['timeout']) {
+        //     session_unset();
+        //     session_destroy();
+        //     header("Location: login.php?error=Session timed out. Please login again.");
+        //     exit();
+        // } else {
+        //     $_SESSION['last-activity'] = time();
+        // }
         ?>
         <div class="d-grid gap-2 d-md-flex justify-content-md-end m-4 ">
             <button class="btn btn-primary me-md-2" type="button" data-bs-toggle="modal" data-bs-target="#createUserModal">Create user</button>
